@@ -53,9 +53,11 @@ Value limits: colors must be 3-, 6-, or 8-digit hex strings; dimensions match `p
 
 ## CLI
 
+From a clone built with `npm ci && npm run build`:
+
 ```bash
-npx design-token-sync build tokens.json --css tokens.css --ts tokens.ts
-npx design-token-sync build tokens.json --css tokens.css --ts tokens.ts --check
+node dist/bin.js build tokens.json --css tokens.css --ts tokens.ts
+node dist/bin.js build tokens.json --css tokens.css --ts tokens.ts --check
 ```
 
 Exit codes: `0` success, `1` stale files or token error, `2` usage or I/O error. `--check` compares generated text with existing files and writes `stale: <path>` to stderr when a file differs.
